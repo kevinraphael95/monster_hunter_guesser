@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════
-   MONSTER GUESSR — style.css
+   MONSTER GUESSR — style.css  v3.1 (fluid)
 ═══════════════════════════════════════════ */
 
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@900&family=Crimson+Pro:ital,wght@0,300;0,400;1,300&display=swap');
@@ -840,3 +840,63 @@ h1,
 .guess-card-header .card-monster-name.wrong { color:#ffa270; }
 #theme-toggle:hover { color:#f3d98b; }
 [data-theme="light"] :is(.mbtn.active:not(.surv), .autocomplete-item:is(:hover, .selected)) { color:#201a0e; text-shadow:none; }
+
+/* ── Détails fidèles aux menus de Rise ─────────────────────── */
+:root { --cadre:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' fill='none' stroke='%239c8a55'%3E%3Cpath stroke-width='1.5' d='M13 4H35V8H44V13V35V40H35V44H13V40H4V35V13V8H13Z'/%3E%3Cpath stroke-width='1.5' d='M2 2h9v9H2zM37 2h9v9h-9zM2 37h9v9H2zM37 37h9v9h-9z'/%3E%3C/svg%3E"); }
+
+/* cadre à coins crantés */
+:is(.modal-box, .guess-card, .autocomplete-list, .flash.on) {
+  border:0.75rem solid transparent !important; border-image:var(--cadre) 14 / 0.875rem stretch !important;
+  outline:none !important; background-image:none !important; background-clip:padding-box;
+}
+.flash.on { max-height:6rem; text-align:left; }
+
+/* titre : rouleau avec sa baguette bleue (« Choix du personnage ») */
+.logo-row h1 { position:relative; font-weight:600; }
+.logo-row h1::before {
+  content:''; position:absolute; left:-1.1rem; top:-0.5rem; bottom:-0.5rem; width:0.55rem;
+  background:linear-gradient(90deg,#0f2038,#3d6a9c,#0f2038); border-block:0.25rem solid #c8a85a; border-radius:0.2rem;
+}
+
+/* rubans pointus « Artisanat » */
+.modal-title {
+  padding:0.3rem 2rem; background:linear-gradient(180deg,#2b527c,#132a45);
+  clip-path:polygon(0 50%, 1rem 0, calc(100% - 1rem) 0, 100% 50%, calc(100% - 1rem) 100%, 1rem 100%);
+}
+.modal-header { background:none; }
+[data-theme="light"] .modal-header { background:none; }
+
+/* boutons ? et bestiaire en losanges, comme les onglets */
+.mbtn:is(.help-mbtn, .besti-mbtn) {
+  display:grid; place-items:center; width:2.6rem; height:2.6rem; padding:0; margin:0 0.25rem; border-radius:0;
+  background:radial-gradient(#1c1a17 55%, #9c8a55 56%);
+  clip-path:polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+.mbtn.help-mbtn { color:#f3d98b; }
+.mbtn:is(.help-mbtn, .besti-mbtn):hover { background:radial-gradient(#7a2a1e 55%, #f3d98b 56%); }
+.mbtn:is(.help-mbtn, .besti-mbtn):focus-visible { clip-path:none; }
+
+/* touche d'action « [↵] Confirmer » */
+.guess-btn::before {
+  content:'↵'; display:inline-block; margin-right:0.5rem; padding:0 0.35rem;
+  background:#fff; color:#111; border-radius:0.2rem; font-weight:800;
+}
+
+/* résultat et fin de partie : fiche en parchemin du personnage */
+.send, .result-banner, .result-banner.win, .result-banner.lose {
+  --text:#2b2418; --text-sub:#453a25; --text-dim:#6a5d40; --accent2:#5c4108; --surface2:#e4d8b8;
+  --correct-tx:#0d5a2b; --wrong-tx:#8f2b04;
+  color:var(--text); background:linear-gradient(180deg,#f7f2e2,#e9dfc2);
+  border:0.375rem solid #cfc29c; border-radius:0.2rem; outline:1px solid #8d7a48; outline-offset:-0.75rem;
+  box-shadow:0.6rem 0.6rem 0 rgba(130,122,100,.55), 0 0.75rem 1.5rem rgba(0,0,0,.5);
+}
+.result-title, .se-t {
+  align-self:stretch; padding:0.2rem 1rem; background:#e3c6b4;
+  clip-path:polygon(0 50%, 0.75rem 0, calc(100% - 0.75rem) 0, 100% 50%, calc(100% - 0.75rem) 100%, 0.75rem 100%);
+}
+.sestats { flex-direction:column; align-self:stretch; gap:0; }
+.sestat { flex-direction:row-reverse; justify-content:space-between; align-items:baseline; border-bottom:1px solid #b9ac88; padding:0.3rem 0.5rem; }
+
+/* tableau façon liste d'artisanat */
+.guess-row { border-bottom:1px dashed var(--border2); }
+.guess-row:hover .guess-cell:not(.correct, .wrong, .close) { background:var(--surface3); }
