@@ -35,16 +35,10 @@ document.addEventListener('DOMContentLoaded', () => {
 /* ══════════════════════════════════════════
    THÈME
    ══════════════════════════════════════════ */
-const THEMES = ['dark', 'light', 'rise'];
-// le bouton affiche le thème SUIVANT
-const THEME_BTN = { dark: ['🌙', 'Sombre'], light: ['☀', 'Lumineux'], rise: ['🐉', 'Rise'] };
-const nextTheme = (t) => THEMES[(THEMES.indexOf(t) + 1) % THEMES.length];
-
 function initTheme() {
-  const saved = localStorage.getItem('mg_theme') || 'dark';
-  setTheme(saved);
+  setTheme(localStorage.getItem('mg_theme') === 'light' ? 'light' : 'dark');
   $('theme-toggle').addEventListener('click', () => {
-    const next = nextTheme(document.documentElement.getAttribute('data-theme'));
+    const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
     setTheme(next);
     localStorage.setItem('mg_theme', next);
   });
@@ -52,8 +46,8 @@ function initTheme() {
 
 function setTheme(t) {
   document.documentElement.setAttribute('data-theme', t);
-  const [icone, nom] = THEME_BTN[nextTheme(t)];
-  $('theme-toggle').innerHTML = `<span class="t-icon">${icone}</span><span class="t-label"> ${nom}</span>`;
+  // soleil pour passer en clair, lune pour passer en sombre
+  $('theme-toggle').innerHTML = `<span class="t-icon">${t === 'dark' ? '☀' : '🌙'}</span>`;
 }
 
 /* ══════════════════════════════════════════
