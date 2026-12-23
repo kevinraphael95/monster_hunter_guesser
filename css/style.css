@@ -37,86 +37,8 @@
 }
 
 /* ── Thème sombre (défaut) ── */
-:root,
-[data-theme="dark"] {
-  --bg:       #231c0d;
-  --surface:  #2c2414;
-  --surface2: #352c1c;
-  --surface3: #3e3422;
-  --border:   #5a4a32;
-  --border2:  #6a5a40;
-
-  --accent:     #d4922e;
-  --accent2:    #f0b84e;
-  --accent-dim: #8a5c18;
-
-  --text:     #fff8e8;
-  --text-sub: #e8d8a8;
-  --text-dim: #c0a870;
-
-  --correct-bg: #0d2818;
-  --correct-bd: #2ea85a;
-  --correct-tx: #5ef09a;
-
-  --wrong-bg: #3a0a0a;
-  --wrong-bd: #e83535;
-  --wrong-tx: #ff6060;
-
-  --close-bg: #3d2e00;
-  --close-bd: #d4a800;
-  --close-tx: #ffe040;
-
-  --surv-grad:  linear-gradient(135deg, #7a1515, #a02020);
-  --surv-hover: linear-gradient(135deg, #a02020, #c03030);
-  --surv-text:  #ffcccc;
-
-  --btn-grad:  linear-gradient(135deg, #9a5a10, #d4922e);
-  --btn-hover: linear-gradient(135deg, #d4922e, #f0b84e);
-
-  --divider-col: var(--accent);
-  --input-bg:    var(--surface);
-}
 
 /* ── Thème clair ── */
-[data-theme="light"] {
-  --bg:       #f5f0e8;
-  --surface:  #ede6d8;
-  --surface2: #e0d6c4;
-  --surface3: #d4c8b0;
-  --border:   #9a8860;
-  --border2:  #7a6840;
-
-  --accent:     #8a4a08;
-  --accent2:    #6a3600;
-  --accent-dim: #b87030;
-
-  --text:     #1a1208;
-  --text-sub: #3a2810;
-  --text-dim: #6a5030;
-
-  --correct-bg: #d0f0dc;
-  --correct-bd: #1a8040;
-  --correct-tx: #0a5025;
-
-  --wrong-bg: #f5d0d0;
-  --wrong-bd: #a02020;
-  --wrong-tx: #6a0808;
-
-  --close-bg: #f5eed0;
-  --close-bd: #9a7010;
-  --close-tx: #5a3a00;
-
-  --surv-grad:  linear-gradient(135deg, #8a1010, #c02828);
-  --surv-hover: linear-gradient(135deg, #c02828, #e03838);
-  --surv-text:  #fff0f0;
-
-  --btn-grad:  linear-gradient(135deg, #7a4008, #a86020);
-  --btn-hover: linear-gradient(135deg, #a86020, #c87830);
-
-  --divider-col: var(--accent);
-  --input-bg:    #faf6ee;
-}
-
 /* ── Reset ── */
 *, *::before, *::after {
   box-sizing: border-box;
@@ -846,10 +768,11 @@ html { font-size: clamp(14px, min(1.05vw, 1.9vh), 40px); -webkit-text-size-adjus
 @media (orientation: portrait) and (min-width: 761px) { html { font-size: clamp(16px, 1.8vw, 40px); } }
 
 /* ══════════════════════════════════════════
-   THÈME « RISE » : panneaux noirs, liserés dorés,
+   STYLE « RISE » (sombre et clair) : panneaux noirs, liserés dorés,
    rubans bleus et parchemin
    ══════════════════════════════════════════ */
-[data-theme="rise"] {
+:root,
+[data-theme="dark"] {
   --bg:#14110e; --surface:#0d0c0b; --surface2:rgba(8,8,8,.88); --surface3:#4a3d27;
   --border:#6f613c; --border2:#9c8a55; --accent:#c8a85a; --accent2:#f3d98b; --accent-dim:#8d7a48;
   --text:#fff; --text-sub:#ece7da; --text-dim:#b9b09a; --input-bg:#0d0c0b; --divider-col:#c8a85a;
@@ -860,13 +783,24 @@ html { font-size: clamp(14px, min(1.05vw, 1.9vh), 40px); -webkit-text-size-adjus
   --surv-grad:linear-gradient(180deg,#8f2f22,#4f140e); --surv-hover:linear-gradient(180deg,#b33e2c,#681c13); --surv-text:#ffe3d6;
   --font-display:'Segoe UI', 'Noto Sans', system-ui, sans-serif;
 }
-[data-theme="rise"] body { background:radial-gradient(ellipse at 50% 0, #3b3025, #14110e 65%) fixed; }
-[data-theme="rise"] h1,
-[data-theme="rise"] .modal-title,
-[data-theme="rise"] .result-title { font-family:'Crimson Pro', Georgia, serif; }
+body { background:radial-gradient(ellipse at 50% 0, #3b3025, #14110e 65%) fixed; }
+h1,
+.modal-title,
+.result-title { font-family:'Crimson Pro', Georgia, serif; }
+
+/* ── Rise clair : panneaux en parchemin ── */
+[data-theme="light"] {
+  --bg:#e8dfc6; --surface:#f6f0dd; --surface2:#f1e9d2; --surface3:#ddcb9c;
+  --border:#8d7a48; --border2:#6f5c2c; --accent:#7a5a10; --accent2:#5c4108; --accent-dim:#a8904e;
+  --text:#201a0e; --text-sub:#3b311c; --text-dim:#5e5236; --input-bg:#fbf7ea; --divider-col:#7a5a10;
+  --correct-bg:#d3eed8; --correct-bd:#1f7a43; --correct-tx:#0d4f27;
+  --wrong-bg:#f8d9c8; --wrong-bd:#b5400f; --wrong-tx:#7d2604;
+  --close-bg:#f7e9ac; --close-bd:#94740a; --close-tx:#4d3b00;
+}
+[data-theme="light"] body { background:radial-gradient(ellipse at 50% 0, #f7f1de, #ddd1b0 70%) fixed; }
 
 /* cadres à double liseré avec coins carrés, comme les menus du jeu */
-[data-theme="rise"] :is(.send, .result-banner, .modal-box, .guess-card, .mode-sw) {
+:is(.send, .result-banner, .modal-box, .guess-card, .mode-sw) {
   border:1px solid var(--border2); border-radius:0;
   outline:1px solid var(--border); outline-offset:0.25rem;
   background-image:
@@ -875,26 +809,34 @@ html { font-size: clamp(14px, min(1.05vw, 1.9vh), 40px); -webkit-text-size-adjus
   background-size:0.375rem 0.375rem; background-repeat:no-repeat;
   background-position:left top, right top, left bottom, right bottom;
 }
-[data-theme="rise"] .result-banner.win  { border-color:var(--correct-bd); }
-[data-theme="rise"] .result-banner.lose { border-color:var(--wrong-bd); }
+.result-banner.win  { border-color:var(--correct-bd); }
+.result-banner.lose { border-color:var(--wrong-bd); }
 
 /* titre du jeu sur parchemin */
-[data-theme="rise"] .logo-row h1 {
+.logo-row h1 {
   color:#2e2a1e; background:linear-gradient(180deg,#f3ead0,#d9cca6);
   padding:0.25rem 1.75rem; border-block:0.25rem double #1c2f49; border-left:0.5rem solid #1c3a5e;
   box-shadow:0 0.25rem 0.75rem rgba(0,0,0,.6);
 }
 
 /* rubans bleus : en-têtes du tableau et des fenêtres */
-[data-theme="rise"] :is(.guesses-header, .modal-header, .guess-card-header) {
+:is(.guesses-header, .modal-header, .guess-card-header) {
   background:linear-gradient(180deg,#24486e,#122740); border-color:var(--border2);
 }
-[data-theme="rise"] .guesses-header div { color:#fff; }
+.guesses-header div { color:#fff; }
 
 /* sélection beige, comme le menu principal */
-[data-theme="rise"] .mbtn.active:not(.surv),
-[data-theme="rise"] .autocomplete-item:is(:hover, .selected) {
+.mbtn.active:not(.surv),
+.autocomplete-item:is(:hover, .selected) {
   color:#fff; text-shadow:0 1px 3px #000;
   background:linear-gradient(90deg, transparent, rgba(190,160,100,.65) 30%, rgba(190,160,100,.65) 70%, transparent);
 }
-[data-theme="rise"] :is(.guess-row, .autocomplete-item) { border-bottom-style:dashed; }
+:is(.guess-row, .autocomplete-item) { border-bottom-style:dashed; }
+
+/* texte toujours clair sur les rubans bleus et sur la bannière */
+.modal-header .modal-title { color:#ffe9a8; }
+.modal-header .modal-close, .guess-card-header .card-monster-name, #theme-toggle { color:#fff; }
+.guess-card-header .card-monster-name.correct { color:#8af0ae; }
+.guess-card-header .card-monster-name.wrong { color:#ffa270; }
+#theme-toggle:hover { color:#f3d98b; }
+[data-theme="light"] :is(.mbtn.active:not(.surv), .autocomplete-item:is(:hover, .selected)) { color:#201a0e; text-shadow:none; }
